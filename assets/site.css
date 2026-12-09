@@ -165,6 +165,9 @@ b, strong { font-weight: 600; }
 .facts dd { font-size: var(--step-body); line-height: 1.35; }
 .about-text { grid-column: 5 / 12; }
 .about-text p { font-size: var(--step-lead); line-height: 1.38; max-width: 44ch; }
+/* employers, as one row of marks in the page's ink */
+.logos { grid-column: 5 / 13; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem clamp(2rem, 4vw, 3.5rem); }
+.logos img { width: auto; display: block; filter: brightness(0); opacity: 0.86; }
 .record { grid-column: 5 / 13; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4.5rem); row-gap: 3rem; }
 .record h3 { font-family: var(--font-text); font-weight: 400; font-size: var(--step-small); color: var(--muted); margin-bottom: 0.75rem; }
 .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem; padding-block: 0.38rem; line-height: 1.35; }
@@ -175,6 +178,7 @@ b, strong { font-weight: 600; }
   .about-side { display: contents; }
   .about-side h2 { order: 0; }
   .about-text { order: 1; margin-top: 2rem; }
+  .logos { order: 3; margin-top: 3rem; gap: 1.75rem 2rem; }
   .about .facts { order: 2; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); margin-top: 2.5rem; }
   .record { order: 3; grid-template-columns: 1fr; margin-top: 3rem; row-gap: 2.5rem; }
 }
@@ -312,4 +316,18 @@ b, strong { font-weight: 600; }
   .js [data-drift] img { transform: scale(1.06); transition: transform 1600ms var(--ease-soft); }
   .js [data-drift].is-in img { transform: none; }
 }
+/* moving between pages: the old page lets go, the new one settles in */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: page-out 180ms var(--ease-out) both; }
+  ::view-transition-new(root) { animation: page-in 420ms var(--ease-out) both; }
+  .js body { animation: page-load 360ms var(--ease-out) both; }
+  .js .top { animation: rise 700ms var(--ease-out) both; }
+  .js .hero-note > * { animation: rise 900ms var(--ease-out) 320ms both; }
+  .js .hero-note > * + * { animation-delay: 420ms; }
+}
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; translate: 0 10px; } }
+@keyframes page-load { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
